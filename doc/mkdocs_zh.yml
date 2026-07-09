@@ -49,4 +49,7 @@ extra:
 nav:
   - 项目主页: index.md
   - 内容组成: page/content/index.md
+  - 工艺层定义: page/layers/index.md
+  - 标准单元库: page/stdcells/index.md
+  - I/O焊盘库: page/io/index.md
   - 官方声明: page/notice/index.md
