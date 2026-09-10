@@ -40,7 +40,7 @@ Each sub-library ships with the following deliverables:
 
 | Directory | Contents |
 | --- | --- |
-| `liberty/` | Liberty timing files (.lib) — 7 PVT corners per library, NLDM delay model |
+| `liberty/` | Liberty timing files (.lib) — 7 PVT corners per library; `delay_model : table_lookup`, NLDM filenames |
 | `lef/` | Cell LEF files — standard, ECOS-adapted, and antenna-annotated variants |
 | `gds/` | GDSII layout data |
 | `cdl/` | Circuit Description Language (CDL) netlists for LVS |
@@ -55,10 +55,27 @@ Located under `IP/IO/ICsprout_55LLULP1233_IO_251013/`, this is a **3.3 V I/O pad
 !!! note "Naming Convention"
     The IO library name `55LLULP1233` indicates a 55nm Low-Leakage Ultra-Low-Power process with 1.2 V core / 3.3 V I/O voltage domains.
 
+### Memory Macros
+
+SRAM and ROM macros are released as separate archives. Current archives contain LEF,
+Liberty, Verilog, CPF, and datasheet views. The current release collections provide:
+
+- 15 synchronous single-port SRAM configurations, from `32x2` through `4096x64`.
+- 7 ROM release archives containing 5 distinct macro configurations, from `256x128` through `32768x32`.
+- Multiple mux ratios, ring variants, low-power variants, and repair variants.
+
+The memory datasheets identify SRAM as `TMHDSPZ055ABA` and ROM as `TMVROMZ055AAA`.
+The archives currently provide LEF, Liberty, Verilog, CPF, and datasheet views; the
+memory releases do not provide GDS or CDL.
+
+Each archive extracts into a macro-named directory. See [Memory Macros](../memory/index.md)
+for the inventory, interfaces, delivered views, and timing-corner filenames.
+
 ---
 
 For detailed information on each component, see:
 
 - [Technology Layers](../layers/index.md) — Metal stack, routing rules, via definitions, and site definitions
 - [Standard Cell Library](../stdcells/index.md) — Cell families, naming convention, timing corners, and complete cell listing
+- [Memory Macros](../memory/index.md) — SRAM/ROM inventory, interfaces, views, and timing-corner filenames
 - [I/O Pad Library](../io/index.md) — I/O pad cells, timing corners, and cell listing

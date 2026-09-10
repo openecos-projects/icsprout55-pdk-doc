@@ -11,17 +11,24 @@ ICS55 I/O焊盘库位于 `IP/IO/ICsprout_55LLULP1233_IO_251013/`，标识如下�
 - **内核电压**：1.2 V
 - **单元总数**：23
 
+应用数据手册将该库定义为1.2V内核/3.3V I/O库。推荐工作范围为：内核电源1.08V至1.30V，I/O电源2.97V至3.63V，结温-40°C至125°C。数据手册还给出50千欧上拉和下拉选项、施密特输入阈值，以及2mA、8mA、10mA和16mA可编程输出驱动能力。需要注意：`P65_1233_PBMUX` 中的驱动强度控制位 `DS0` 和 `DS1` 为**低有效**（`00`：16 mA，`01`：10 mA，`10`：8 mA，`11`：2 mA），输出使能 `OE` 为高有效。这些是数据手册级工作条件，具体时序和电气限制应以对应Liberty文件和单元章节为准。
+
 ## 交付物
 
 | 目录 | 文件 | 描述 |
 | --- | --- | --- |
-| `liberty/` | 6个 `.lib` 文件 | 6个PVT角的Liberty时序文件 |
-| `lef/` | `ICSIOA_N55_3P3_1P6M1TM.lef`、`..._ecos.lef` | 单元LEF（标准版和ECOS适配版） |
-| `gds/` | `ICSIOA_N55_3P3_1P6M1TM.gds` | GDSII版图 |
-| `cdl/` | `ICSIOA_N55_3P3.cdl` | CDL网表，用于LVS验证 |
-| `verilog/` | `icsIOA_N55_3P3.v` | 行为级Verilog模型 |
-| `cell_list/` | `ICSIOA_N55_3P3.txt` | 纯文本单元列表 |
+| `liberty/` | 6个 `.lib` 文件 | 6个PVT角的Liberty时序文件（包含12个单元） |
+| `lef/` | `ICSIOA_N55_3P3_1P6M1TM.lef`、`..._ecos.lef` | 单元LEF（标准版和ECOS适配版，包含23个物理单元） |
+| `gds/` | `ICSIOA_N55_3P3_1P6M1TM.gds` | GDSII版图（包含23个单元） |
+| `cdl/` | `ICSIOA_N55_3P3.cdl` | CDL网表，用于LVS验证（包含23个单元及子电路） |
+| `verilog/` | `icsIOA_N55_3P3.v` | 行为级Verilog模型（包含13个功能模块） |
+| `cell_list/` | `ICSIOA_N55_3P3.txt` | 纯文本单元列表（共23个单元） |
 | `doc/` | `ICSIOA_N55_3P3_Application_Datasheet_1P6M.pdf` | 应用数据手册 |
+
+!!! note "各视图文件分布说明"
+    - **LEF, GDS, CDL, cell_list**：完整包含全部23个物理单元。
+    - **Verilog (`icsIOA_N55_3P3.v`)**：包含13个模块（`P65_1233_CORNER` 和9个物理填充单元无行为级逻辑故未建模；`CUT` 已建模）。
+    - **Liberty (`.lib`)**：包含12个特征化单元（`CORNER`、9个填充单元以及 `CUT` 无时序弧故未收录）。
 
 ## 时序角
 
@@ -42,17 +49,17 @@ ICS55 I/O焊盘库位于 `IP/IO/ICsprout_55LLULP1233_IO_251013/`，标识如下�
 
 | 单元名称 | 描述 |
 | --- | --- |
-| `P65_1233_PAR` | 通用I/O焊盘 |
-| `P65_1233_PAR_5` | 通用I/O焊盘（变体） |
-| `P65_1233_PBMUX` | 带多路选择器的焊盘 |
-| `P65_1233_PWE` | 带写使能的焊盘 |
+| `P65_1233_PAR` | 模拟I/O焊盘，标称串联电阻300欧姆；Verilog端口为`A`和`PAD` |
+| `P65_1233_PAR_5` | 模拟I/O焊盘，标称串联电阻5欧姆；Verilog端口为`A`和`PAD` |
+| `P65_1233_PBMUX` | 带模拟管脚的双向I/O单元，含50千欧上下拉电阻、输入使能、输出使能以及低有效驱动强度控制（`DS0`、`DS1`） |
+| `P65_1233_PWE` | 高有效使能、约20MHz低频工作的晶体振荡器单元；Verilog端口为`E`、`XIN`、`XOUT`和`XC` |
 
 ### 角单元
 
 | 单元名称 | 描述 |
 | --- | --- |
-| `P65_1233_CORNER` | 角焊盘单元，用于焊盘环构建 |
-| `P65_1233_CUT` | 切割单元，用于焊盘环 |
+| `P65_1233_CORNER` | 角单元，用于焊盘环构建；存在于LEF/GDS中，不在Verilog模型中 |
+| `P65_1233_CUT` | 切割单元，用于焊盘环电源域隔离（对应数据手册中的 `POWER CUT1`；`POWER CUT 2` 与 `POWER CUT 3` 可根据需求提供） |
 
 ### 电源/地焊盘
 

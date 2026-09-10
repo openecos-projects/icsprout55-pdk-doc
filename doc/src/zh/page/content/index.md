@@ -40,7 +40,7 @@ icsprout55-pdk/
 
 | 目录 | 内容 |
 | --- | --- |
-| `liberty/` | Liberty时序文件（.lib）——每库7个PVT角，NLDM延迟模型 |
+| `liberty/` | Liberty时序文件（.lib）——每库7个PVT角；`delay_model : table_lookup`，文件名采用NLDM标记 |
 | `lef/` | 单元LEF文件——标准版、ECOS适配版和天线规则标注版 |
 | `gds/` | GDSII版图数据 |
 | `cdl/` | CDL（电路描述语言）网表，用于LVS验证 |
@@ -55,10 +55,23 @@ icsprout55-pdk/
 !!! note "命名说明"
     IO库名称 `55LLULP1233` 表示55nm低漏电超低功耗工艺，1.2V内核/3.3V I/O电压域。
 
+### 存储器宏
+
+SRAM和ROM宏以独立压缩包发布。当前发布包括：
+
+- 15个同步单端口SRAM配置，从`32x2`到`4096x64`。
+- 7个ROM发布压缩包，对应5个不同宏配置，从`256x128`到`32768x32`。
+- 多种mux比例、Ring版本、低功耗版本和修复版本。
+
+存储器数据手册将SRAM标识为`TMHDSPZ055ABA`，将ROM标识为`TMVROMZ055AAA`。当前压缩包提供LEF、Liberty、Verilog、CPF和数据手册视图；存储器发布中不提供GDS或CDL。
+
+每个压缩包解压后对应一个宏目录。详见[存储器宏](../memory/index.md)。
+
 ---
 
 各组件的详细信息请参阅：
 
 - [工艺层定义](../layers/index.md)——金属叠层、布线规则、通孔定义和站点定义
 - [标准单元库](../stdcells/index.md)——单元系列、命名规则、时序角和完整单元列表
+- [存储器宏](../memory/index.md)——SRAM/ROM宏清单、接口、交付视图和集成方法
 - [I/O焊盘库](../io/index.md)——I/O焊盘单元、时序角和单元列表

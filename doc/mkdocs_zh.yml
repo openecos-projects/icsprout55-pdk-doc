@@ -51,5 +51,6 @@ nav:
   - 内容组成: page/content/index.md
   - 工艺层定义: page/layers/index.md
   - 标准单元库: page/stdcells/index.md
+  - 存储器宏: page/memory/index.md
   - I/O焊盘库: page/io/index.md
   - 官方声明: page/notice/index.md

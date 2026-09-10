@@ -51,5 +51,6 @@ nav:
   - Contents: page/content/index.md
   - Technology Layers: page/layers/index.md
   - Standard Cells: page/stdcells/index.md
+  - Memory Macros: page/memory/index.md
   - I/O Pads: page/io/index.md
   - Notice: page/notice/index.md

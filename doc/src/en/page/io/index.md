@@ -11,17 +11,32 @@ The ICS55 I/O pad library is located under `IP/IO/ICsprout_55LLULP1233_IO_251013
 - **Core Voltage**: 1.2 V
 - **Total Cells**: 23
 
+The application datasheet describes this library as a 1.2 V core / 3.3 V I/O library.
+Its recommended operating limits are 1.08 V to 1.30 V for the core supply and
+2.97 V to 3.63 V for the I/O supply, over -40 C to 125 C. The datasheet specifies
+50 kohm pull-up and pull-down options, Schmitt-trigger input thresholds, and
+programmable output drive levels of 2 mA, 8 mA, 10 mA, and 16 mA. Note that the
+drive-strength bits `DS0` and `DS1` in `P65_1233_PBMUX` are **active-low** (`00`: 16 mA,
+`01`: 10 mA, `10`: 8 mA, `11`: 2 mA), and output enable `OE` is positive-true.
+These values are datasheet-level operating guidance; use the individual Liberty and
+cell sections for cell-specific timing and electrical limits.
+
 ## Deliverables
 
 | Directory | File(s) | Description |
 | --- | --- | --- |
-| `liberty/` | 6 `.lib` files | Liberty timing for 6 PVT corners |
-| `lef/` | `ICSIOA_N55_3P3_1P6M1TM.lef`, `..._ecos.lef` | Cell LEF (standard and ECOS-adapted) |
-| `gds/` | `ICSIOA_N55_3P3_1P6M1TM.gds` | GDSII layout |
-| `cdl/` | `ICSIOA_N55_3P3.cdl` | CDL netlist for LVS |
-| `verilog/` | `icsIOA_N55_3P3.v` | Behavioral Verilog model |
-| `cell_list/` | `ICSIOA_N55_3P3.txt` | Plain-text cell listing |
+| `liberty/` | 6 `.lib` files | Liberty timing for 6 PVT corners (12 cells) |
+| `lef/` | `ICSIOA_N55_3P3_1P6M1TM.lef`, `..._ecos.lef` | Cell LEF (standard and ECOS-adapted, 23 cells) |
+| `gds/` | `ICSIOA_N55_3P3_1P6M1TM.gds` | GDSII layout (23 cells) |
+| `cdl/` | `ICSIOA_N55_3P3.cdl` | CDL netlist for LVS (23 cells + subckts) |
+| `verilog/` | `icsIOA_N55_3P3.v` | Behavioral Verilog model (13 functional modules) |
+| `cell_list/` | `ICSIOA_N55_3P3.txt` | Plain-text cell listing (23 cells) |
 | `doc/` | `ICSIOA_N55_3P3_Application_Datasheet_1P6M.pdf` | Application datasheet |
+
+!!! note "View Distribution Across Formats"
+    - **LEF, GDS, CDL, cell_list**: All 23 physical cells.
+    - **Verilog (`icsIOA_N55_3P3.v`)**: 13 modules (`P65_1233_CORNER` and the 9 physical filler cells omit behavioral models; `CUT` is modeled).
+    - **Liberty (`.lib`)**: 12 characterized cells (`CORNER`, the 9 fillers, and `CUT` lack timing arcs and are omitted).
 
 ## Timing Corners
 
@@ -42,17 +57,17 @@ The library provides the following 23 I/O cells:
 
 | Cell Name | Description |
 | --- | --- |
-| `P65_1233_PAR` | General-purpose I/O pad |
-| `P65_1233_PAR_5` | General-purpose I/O pad (variant) |
-| `P65_1233_PBMUX` | Pad with multiplexer |
-| `P65_1233_PWE` | Pad with write-enable |
+| `P65_1233_PAR` | Analog I/O pad with nominal 300 ohm series resistance; Verilog exposes `A` and `PAD` |
+| `P65_1233_PAR_5` | Analog I/O pad with nominal 5 ohm series resistance; Verilog exposes `A` and `PAD` |
+| `P65_1233_PBMUX` | Bidirectional I/O cell with analog pin, 50 kohm pull-up/pull-down resistors, input enable, output enable, and active-low drive-strength controls (`DS0`, `DS1`) |
+| `P65_1233_PWE` | Crystal oscillator cell with high-true enable and low-frequency operation around 20 MHz; Verilog exposes `E`, `XIN`, `XOUT`, and `XC` |
 
 ### Corner Cell
 
 | Cell Name | Description |
 | --- | --- |
-| `P65_1233_CORNER` | Corner pad cell for pad ring construction |
-| `P65_1233_CUT` | Cut cell for pad ring |
+| `P65_1233_CORNER` | Corner cell for pad-ring construction; present in LEF/GDS, not in the Verilog model |
+| `P65_1233_CUT` | Cut cell for pad-ring power-domain isolation (corresponds to datasheet `POWER CUT1`; `POWER CUT 2` and `POWER CUT 3` are available upon request) |
 
 ### Power / Ground Pads
 

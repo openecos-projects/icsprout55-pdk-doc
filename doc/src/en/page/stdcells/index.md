@@ -18,7 +18,30 @@ The library provides three threshold voltage (Vt) variants to enable power-perfo
 | `ics55_LLSC_H7CH` | H7H | High-Vt (HVT) | 748 | Lowest leakage, slower |
 
 !!! note
-    The HVT library contains one additional cell (`SDFFRX0P5H7H`) compared to the LVT and RVT libraries.
+    While `cell_list/ics55_LLSC_H7CH.txt` lists 748 cell names (including `SDFFRX0P5H7H`), all three sub-libraries provide exactly **747 timing-characterized cells** in their Liberty (`.lib`) models (`SDFFRX0P5` is not characterized in Liberty). In LEF and Verilog, all three variants include `SDFFRX0P5`, `SDFFRX1`, `SDFFRX2`, and `SDFFRX3`.
+
+!!! warning "PDK File Notice"
+    In `ics55_LLSC_H7CL`, macro `ADDFX1H7L` is defined in `cell_list`, Verilog, Liberty, `_ecos.lef`, and `_ant.lef`, but was inadvertently omitted from the upstream standard `ics55_LLSC_H7CL.lef` (which contains 784 macros instead of 785).
+
+## Datasheet Scope
+
+Typical-corner databooks (`.pdf`) are supplied for **all three sub-libraries** under their respective `doc/` directories:
+- `ics55_LLSC_H7CH/doc/ics55_LLSC_H7CH_TYPICAL_V1P2_T25.pdf` (High-Vt)
+- `ics55_LLSC_H7CL/doc/ics55_LLSC_H7CL_TYPICAL_V1P2_T25.pdf` (Low-Vt)
+- `ics55_LLSC_H7CR/doc/ics55_LLSC_H7CR_TYPICAL_V1P2_T25.pdf` (Regular-Vt)
+
+Their characterization headers identify process `ICsprout_55LLULP1233`, voltage `1.20 V`, and temperature `25 C`. For each documented cell, the databook may provide:
+
+- A logic truth table.
+- Cell footprint area.
+- Input pin capacitance and maximum output capacitance.
+- Minimum, average, and maximum leakage values.
+- Rising and falling propagation-delay arcs for each relevant input/output path.
+- Conditional internal switching power for output transitions.
+
+These databook values describe the supplied typical characterization point. They are
+not substitutes for the selected Liberty corner during multi-corner synthesis or STA.
+Use the Liberty files for tool-based timing, capacitance, leakage, and power analysis.
 
 ## Cell Naming Convention
 
@@ -45,17 +68,17 @@ Each Vt variant provides the following file deliverables:
 
 ### Liberty Timing Files (`.lib`)
 
-7 PVT (Process-Voltage-Temperature) corners are provided per sub-library using the **NLDM** (Non-Linear Delay Model):
+7 PVT (Process-Voltage-Temperature) corners are provided per sub-library. Liberty files use `delay_model : table_lookup` and NLDM filenames:
 
-| Corner | Process | RC | Voltage (V) | Temperature (°C) | Usage |
-| --- | --- | --- | --- | --- | --- |
-| `typ_tt_1p2_25` | Typical | Typical | 1.20 | 25 | Nominal analysis |
-| `ss_rcworst_1p08_125` | Slow | RC-worst | 1.08 | 125 | Setup (worst-case slow) |
-| `ss_rcworst_1p2_m40` | Slow | RC-worst | 1.20 | −40 | Setup (cold slow) |
-| `ss_cworst_1p08_m40` | Slow | C-worst | 1.08 | −40 | Setup (cold, low-V slow) |
-| `ff_rcbest_1p32_m40` | Fast | RC-best | 1.32 | −40 | Hold (worst-case fast) |
-| `ff_rcbest_1p08_125` | Fast | RC-best | 1.08 | 125 | Hold (hot, low-V fast) |
-| `ff_cbest_1p32_125` | Fast | C-best | 1.32 | 125 | Hold (hot fast) |
+| Corner | Process | RC | Voltage (V) | Temperature (°C) |
+| --- | --- | --- | --- | --- |
+| `typ_tt_1p2_25` | Typical | Typical | 1.20 | 25 |
+| `ss_rcworst_1p08_125` | Slow | RC-worst | 1.08 | 125 |
+| `ss_rcworst_1p2_m40` | Slow | RC-worst | 1.20 | −40 |
+| `ss_cworst_1p08_m40` | Slow | C-worst | 1.08 | −40 |
+| `ff_rcbest_1p32_m40` | Fast | RC-best | 1.32 | −40 |
+| `ff_rcbest_1p08_125` | Fast | RC-best | 1.08 | 125 |
+| `ff_cbest_1p32_125` | Fast | C-best | 1.32 | 125 |
 
 ### LEF Files
 
@@ -144,6 +167,10 @@ The library contains the following functional cell families (highly consistent a
 | DFFSRQ | D flip-flop with async set/reset (Q only) |
 | DFFTRQ | D flip-flop with async reset, toggle enable (Q only) |
 | DFFN / DFFNQ / DFFNR / DFFNS / DFFNSR | Negative-edge-triggered variants of above |
+| DFFNSRQ | Negative-edge D flip-flop with async set/reset (Q only) |
+| EDFFQ | Clock-enabled D flip-flop (Q only) |
+| MDFFQ | 2-to-1 multiplexed-input D flip-flop (Q only) |
+| MSDFFQ | Multiplexed scan D flip-flop (Q only) |
 
 ### Sequential — Scan Flip-Flops
 
@@ -152,10 +179,11 @@ The library contains the following functional cell families (highly consistent a
 | SDFF | Scan D flip-flop |
 | SDFFQ | Scan D flip-flop (Q only) |
 | SDFFN / SDFFNR / SDFFNS | Negative-edge scan flip-flops (with reset/set) |
-| SDFFR | Scan D flip-flop with async reset (HVT only) |
-| SDFFRQ | Scan D flip-flop with async reset (Q only) |
+| SDFFNSR | Negative-edge scan D flip-flop with async set and reset |
+| SDFFR | Scan D flip-flop with async reset (Q/QN, physical in LEF/Verilog) |
+| SDFFRQ | Scan D flip-flop with async reset (Q only, characterized in Liberty) |
 | SDFFSR / SDFFSRQ | Scan D flip-flop with async set/reset |
-| SDFFS | Scan D flip-flop with async set |
+| SDFFS / SDFFSQ | Scan D flip-flop with async set |
 | SDFFTRQ | Scan D flip-flop with async reset, toggle enable (Q only) |
 
 ### Sequential — Latches
@@ -188,4 +216,7 @@ The library contains the following functional cell families (highly consistent a
 | TINV | Tri-state inverter |
 | DLY1 / DLY2 / DLY3 / DLY4 | Delay cells (1–4 stages) |
 | FILLCAP4 / FILLCAP8 / FILLCAP16 / FILLCAP32 | Filler cells with decoupling capacitance |
+| FILLER1 / FILLER2 / FILLER4 / FILLER8 / FILLER16 / FILLER32 / FILLER64 | Base physical filler cells (without capacitor) |
+| FILLTAP | Substrate / N-well tap cell |
+| ANT2 / ANT4 | Antenna protection diodes |
 | ESDFFQ | ESD-protected D flip-flop (Q only) |
