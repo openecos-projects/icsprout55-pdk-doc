@@ -60,7 +60,7 @@ Located under `IP/IO/ICsprout_55LLULP1233_IO_251013/`, this is a **3.3 V I/O pad
 SRAM and ROM macros are released as separate archives. Current archives contain LEF,
 Liberty, Verilog, CPF, and datasheet views. The current release collections provide:
 
-- 15 synchronous single-port SRAM configurations, from `32x2` through `4096x64`.
+- 17 synchronous single-port SRAM configurations, from `32x2` through `4096x64`.
 - 7 ROM release archives containing 5 distinct macro configurations, from `256x128` through `32768x32`.
 - Multiple mux ratios, ring variants, low-power variants, and repair variants.
 

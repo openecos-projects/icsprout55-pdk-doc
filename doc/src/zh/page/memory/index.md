@@ -26,6 +26,8 @@ ics55_ecos_<type>_<words>x<bits>_m<mux>[_options]
 | 宏 | 深度 x 宽度 | Mux | LEF尺寸（um） | 额外接口 |
 | --- | ---: | ---: | ---: | --- |
 | `ics55_ecos_sram_32x2_m4_vt2_lp_ports` | 32 x 2 | 4 | 42.030 x 34.880 | `NAP`、`RET`、`PWD`、`PRDYB` |
+| `ics55_ecos_sram_32x8_m4` | 32 x 8 | 4 | 63.630 x 30.535 | 无 |
+| `ics55_ecos_sram_32x32_m4` | 32 x 32 | 4 | 164.430 x 30.535 | 无 |
 | `ics55_ecos_sram_64x7_m4` | 64 x 7 | 4 | 59.430 x 34.535 | 无 |
 | `ics55_ecos_sram_512x32_m4` | 512 x 32 | 4 | 164.430 x 90.535 | 无 |
 | `ics55_ecos_sram_512x32_m4_ring` | 512 x 32 | 4 | 183.030 x 109.055 | Ring版本 |
