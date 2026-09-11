@@ -55,17 +55,16 @@ icsprout55-pdk/
 !!! note "命名说明"
     IO库名称 `55LLULP1233` 表示55nm低漏电超低功耗工艺，1.2V内核/3.3V I/O电压域。
 
-### 存储器宏
+### 宏单元（SRAM、ROM、PLL）
 
-SRAM和ROM宏以独立压缩包发布。当前发布包括：
+ICS55硬核宏通过[开芯工厂（ECOS Factory）](https://factory.openecos.com/)生态系统进行发布与维护：
 
-- 17个同步单端口SRAM配置，从`32x2`到`4096x64`。
-- 7个ROM发布压缩包，对应5个不同宏配置，从`256x128`到`32768x32`。
-- 多种mux比例、Ring版本、低功耗版本和修复版本。
+- **[ECOS Factory IP 库](https://factory.openecos.com/ip)**：ICS55 55nm工艺硅验证通过与可配置IP包的核心门户。
+- **[ICS55 单端口 SRAM 在线生成器](https://factory.openecos.com/ip/sram)**：交互式编译器，可生成容量最高达 640 Kbit（80 KiB）的同步单端口SRAM宏（`TMHDSPZ055ABA`），支持自定义字数、位宽（2–160 bit）、列复用比例、阈值电压（均衡/高速/低漏电）、功耗模式（支持休眠/保持/断电）、列冗余修复以及M3/M4电源环。标准预编译包可直接从 [SRAM 发布仓库](https://github.com/openecos-projects/ics55_ecos_sram/releases) 下载（共17种配置）。
+- **[ICS55 ROM 在线生成器](https://factory.openecos.com/ip/rom)**：交互式编译器，可生成容量最高达 1 Mbit（128 KiB）的同步单读端口VIA ROM宏（`TMVROMZ055AAA`），支持1、2或4个Bank以及断电模式。包含仿真用romcode的预编译集成包可从 [ROM 发布仓库](https://github.com/openecos-projects/ics55_ecos_rom/releases) 下载（共5种配置）。
+- **[ICS55 PLL 硬核宏 (`PLL_TOP`)](https://github.com/openecos-projects/ics55_ecos_pll)**：已流片验证的模拟时钟生成硬核宏（`PLL_V02p1`，尺寸 200 x 120 um），支持 5–40 MHz 参考时钟输入与 500–1200 MHz VCO输出，提供双路分频时钟输出以及独立隔离的模拟/数字/驱动供电域。
 
-存储器数据手册将SRAM标识为`TMHDSPZ055ABA`，将ROM标识为`TMVROMZ055AAA`。当前压缩包提供LEF、Liberty、Verilog、CPF和数据手册视图；存储器发布中不提供GDS或CDL。
-
-每个压缩包解压后对应一个宏目录。详见[存储器宏](../memory/index.md)。
+当前发布的压缩包提供 LEF、Liberty、Verilog、CPF 和数据手册视图；GDS 和 CDL 通过流片班次统一维护。详细宏清单、管脚接口定义、Margin推荐值、频率计算公式及SoC集成方法请参阅 [宏单元](../memory/index.md)。
 
 ---
 
@@ -73,5 +72,5 @@ SRAM和ROM宏以独立压缩包发布。当前发布包括：
 
 - [工艺层定义](../layers/index.md)——金属叠层、布线规则、通孔定义和站点定义
 - [标准单元库](../stdcells/index.md)——单元系列、命名规则、时序角和完整单元列表
-- [存储器宏](../memory/index.md)——SRAM/ROM宏清单、接口、交付视图和集成方法
+- [宏单元](../memory/index.md)——SRAM、ROM与PLL宏清单、接口规范、开芯工厂生成链接与集成方法
 - [I/O焊盘库](../io/index.md)——I/O焊盘单元、时序角和单元列表

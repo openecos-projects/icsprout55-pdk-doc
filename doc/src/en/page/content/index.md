@@ -55,21 +55,16 @@ Located under `IP/IO/ICsprout_55LLULP1233_IO_251013/`, this is a **3.3 V I/O pad
 !!! note "Naming Convention"
     The IO library name `55LLULP1233` indicates a 55nm Low-Leakage Ultra-Low-Power process with 1.2 V core / 3.3 V I/O voltage domains.
 
-### Memory Macros
+### Macros (SRAM, ROM, PLL)
 
-SRAM and ROM macros are released as separate archives. Current archives contain LEF,
-Liberty, Verilog, CPF, and datasheet views. The current release collections provide:
+ICS55 hard macros are published and maintained through the [ECOS Factory](https://factory.openecos.com/) ecosystem:
 
-- 17 synchronous single-port SRAM configurations, from `32x2` through `4096x64`.
-- 7 ROM release archives containing 5 distinct macro configurations, from `256x128` through `32768x32`.
-- Multiple mux ratios, ring variants, low-power variants, and repair variants.
+- **[ECOS Factory IP Library](https://factory.openecos.com/ip)**: Central hub for silicon-proven and configurable IP packages for the ICS55 55nm process.
+- **[ICS55 Single-Port SRAM Generator](https://factory.openecos.com/ip/sram)**: Interactive compiler generating synchronous single-port SRAM macros (`TMHDSPZ055ABA`) up to 640 Kbit (80 KiB) with customizable word depths, data widths (2–160 bits), column mux options, threshold voltages, power-gating modes, redundancy repair, and power rings. Standard pre-compiled packages are also available from [SRAM releases](https://github.com/openecos-projects/ics55_ecos_sram/releases) (17 configurations).
+- **[ICS55 ROM Generator](https://factory.openecos.com/ip/rom)**: Interactive compiler generating synchronous VIA ROM macros (`TMVROMZ055AAA`) up to 1 Mbit (128 KiB) with 1, 2, or 4 banks. Pre-compiled integration kits with simulation romcode are available from [ROM releases](https://github.com/openecos-projects/ics55_ecos_rom/releases) (5 configurations).
+- **[ICS55 PLL Macro (`PLL_TOP`)](https://github.com/openecos-projects/ics55_ecos_pll)**: Silicon-proven analog clock generator hard macro (`PLL_V02p1`, 200 x 120 um) providing a 500–1200 MHz VCO range from a 5–40 MHz reference clock, dual divided clock outputs, and separate analog/driver supply domains.
 
-The memory datasheets identify SRAM as `TMHDSPZ055ABA` and ROM as `TMVROMZ055AAA`.
-The archives currently provide LEF, Liberty, Verilog, CPF, and datasheet views; the
-memory releases do not provide GDS or CDL.
-
-Each archive extracts into a macro-named directory. See [Memory Macros](../memory/index.md)
-for the inventory, interfaces, delivered views, and timing-corner filenames.
+Current release archives provide LEF, Liberty, Verilog, CPF, and datasheet views; GDS and CDL are managed through tapeout shuttles. See [Macros](../memory/index.md) for macro inventories, pin interfaces, margin defaults, frequency formulas, and SoC integration details.
 
 ---
 
@@ -77,5 +72,5 @@ For detailed information on each component, see:
 
 - [Technology Layers](../layers/index.md) — Metal stack, routing rules, via definitions, and site definitions
 - [Standard Cell Library](../stdcells/index.md) — Cell families, naming convention, timing corners, and complete cell listing
-- [Memory Macros](../memory/index.md) — SRAM/ROM inventory, interfaces, views, and timing-corner filenames
+- [Macros](../memory/index.md) — SRAM, ROM, and PLL inventories, interfaces, ECOS Factory links, and integration guidelines
 - [I/O Pad Library](../io/index.md) — I/O pad cells, timing corners, and cell listing
